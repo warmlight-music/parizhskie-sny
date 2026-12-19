@@ -63,7 +63,11 @@
     color:#0a0e17; box-shadow:0 4px 14px var(--glow);
   }
 
-  .carousel { width:100%; max-width:960px; display:flex; gap:20px; overflow-x:auto; padding:10px 8px 20px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
+  .carousel { width:100%; max-width:960px; display:flex; gap:20px; overflow-x:auto;
+  padding:10px calc(50% - 110px) 20px;
+  scroll-snap-type:x mandatory;
+  scroll-padding: 0 calc(50% - 110px);
+  scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
   .carousel::-webkit-scrollbar { height:6px; }
   .carousel::-webkit-scrollbar-thumb { background:var(--accent); border-radius:2px; }
 
