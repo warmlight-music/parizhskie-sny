@@ -6,21 +6,21 @@
 <title>Les Rêves de Paris 1982</title>
 <style>
   :root{
-    --bg:#0a0e17; /* Ночной Париж */
-    --bg2:#111a2d; /* Глубокий синий */
+    --bg:#0a0e17;
+    --bg2:#111a2d;
     --card:#1a2538;
-    --accent:#d4af37; /* Золото огней */
+    --accent:#d4af37;
     --accent2:#a88c2e;
     --text:#e6e8eb;
     --muted:#8b9bb4;
     --glow:rgba(212,175,55,.2);
   }
-  
+
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   *{box-sizing:border-box;margin:0;padding:0}
-  
+
   body{
-    font-family: 'Georgia', 'Times New Roman', serif; 
+    font-family: 'Georgia', 'Times New Roman', serif;
     background: radial-gradient(circle at 50% 0%,var(--bg2) 0%,var(--bg) 70%);
     color:var(--text); min-height:100vh; display:flex; flex-direction:column;
     align-items:center; padding:24px 16px 48px; gap:24px;
@@ -46,16 +46,33 @@
     text-align: center;
   }
 
+  .lang {
+    align-self: flex-end;
+    display:flex; gap:6px;
+    background:var(--card);
+    padding:4px; border-radius:8px;
+    border:1px solid rgba(212,175,55,.25);
+  }
+  .lang button {
+    background:transparent; border:none; color:var(--muted);
+    padding:6px 16px; border-radius:4px; font-weight:800; font-size:13px;
+    cursor:pointer; transition:all .3s ease; font-family: system-ui, sans-serif;
+  }
+  .lang button.active {
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:#0a0e17; box-shadow:0 4px 14px var(--glow);
+  }
+
   .carousel { width:100%; max-width:960px; display:flex; gap:20px; overflow-x:auto; padding:10px 8px 20px; scroll-snap-type:x mandatory; scrollbar-width:thin; scrollbar-color:var(--accent) transparent; }
   .carousel::-webkit-scrollbar { height:6px; }
   .carousel::-webkit-scrollbar-thumb { background:var(--accent); border-radius:2px; }
-  
+
   .track { flex:0 0 auto; width:200px; scroll-snap-align:center; background:var(--card); border-radius:4px; padding:10px; cursor:pointer; transition:transform .2s, box-shadow .2s; border:1px solid rgba(255,255,255,.05); text-align:left; display: flex; flex-direction: column;}
   .track:hover { transform:translateY(-5px); box-shadow: 0 10px 25px var(--glow); border-color: rgba(212,175,55,.3); }
   .track.active { border:2px solid var(--accent); box-shadow:0 0 15px var(--glow); }
-  
+
   .track__cover { width:100%; aspect-ratio:1/1; border-radius:2px; object-fit:cover; display:block; margin-bottom:12px; background:var(--bg2); pointer-events: none; flex-shrink: 0; filter: grayscale(0.2) contrast(1.1);}
-  
+
   .track__num { font-size:11px; color:var(--accent); font-weight:800; letter-spacing:.1em; margin-bottom:6px; font-family: system-ui, sans-serif;}
   .track__name { font-size:15px; font-weight:bold; margin-bottom:4px; line-height: 1.2; color: #fff; }
   .track__desc { font-size:12px; color:var(--muted); line-height: 1.4; flex-grow: 1; font-style: italic; }
@@ -67,24 +84,24 @@
   .player__title { font-weight:bold; font-size:16px; line-height:1.25; margin-bottom:2px; color: #fff;}
   .player__artist { color:var(--muted); font-size:13px; font-family: system-ui, sans-serif;}
   .player audio { width:100%; outline: none; }
-  
+
   .player__nav { display:flex; justify-content:center; gap:16px; }
   .player__nav button { background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; color:#0a0e17; padding:12px 24px; border-radius:4px; font-weight:800; font-size:14px; cursor:pointer; transition:filter 0.3s; text-transform: uppercase; letter-spacing: 1px; font-family: system-ui, sans-serif;}
   .player__nav button:hover { filter:brightness(1.2); }
 </style>
 </head>
 <body>
-<!-- Кнопка возврата на главную -->
+
 <a href="https://warmlight-music.github.io/my-music/" class="back-to-main">
-    ← Вернуться  
+  ← Вернуться
 </a>
 
 <style>
     .back-to-main {
         position: fixed;
-        top: 20px; /* Опустили кнопку вниз, чтобы не мешать переключателю языка */
+        top: 20px;
         left: 20px;
-        background-color: #1a1512; /* Темный фон, как на скриншоте */
+        background-color: #1a1512;
         color: #d4af37;
         padding: 10px 20px;
         border-radius: 30px;
@@ -96,30 +113,28 @@
         transition: all 0.3s ease;
         z-index: 9999;
     }
-
     .back-to-main:hover {
         background-color: #d4af37;
         color: #1a1512;
         transform: translateY(-2px);
         box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
     }
-    
-    /* Для мобильных телефонов можно сделать ее чуть меньше */
     @media (max-width: 768px) {
-        .back-to-main {
-            top: 20px; /* На телефоне шапка может быть чуть меньше */
-            left: 10px;
-            padding: 8px 15px;
-            font-size: 12px;
-        }
+        .back-to-main { top: 20px; left: 10px; padding: 8px 15px; font-size: 12px; }
     }
 </style>
+
+  <div class="lang" role="group" aria-label="Language">
+    <button id="btnFr" class="active">FR</button>
+    <button id="btnRu">RU</button>
+  </div>
+
   <section class="album">
     <img class="album__cover" id="albumCover" src="cover.jpg" alt="Album Cover">
-    <h1 class="album__title">Les Rêves de Paris 1982</h1>
-    <p class="album__sub">Парижские сны</p>
-    
-    <p class="album__announce">
+    <h1 class="album__title" id="albumTitle">Les Rêves de Paris 1982</h1>
+    <p class="album__sub" id="albumSub">Парижские сны</p>
+
+    <p class="album__announce" id="albumAnnounce">
       Семь оригинальных композиций на французском языке. Шансон, поп-рок и синти-баллады 70–80-х. Бархатные баритоны, нежный аккордеон и пронзительные гитарные соло — музыкальная прогулка от осенних бульваров до полуночи на Монмартре.
     </p>
   </section>
@@ -143,31 +158,44 @@
 
 <script>
   const album = {
-    title: "Les Rêves de Paris 1982",
+    titleFr: "Les Rêves de Paris 1982",
+    titleRu: "Парижские мечты 1982",
+    subFr: "Парижские сны",
+    subRu: "Парижские мечты",
+    announceFr: "Семь оригинальных композиций на французском языке. Шансон, поп-рок и синти-баллады 70–80-х. Бархатные баритоны, нежный аккордеон и пронзительные гитарные соло — музыкальная прогулка от осенних бульваров до полуночи на Монмартре.",
+    announceRu: "Семь песен о Париже 80-х — ночные огни, осенний дождь над Сеной, поезд на Марсель и бархатные глаза. Тёплый французский шансон с лёгким синтезатором и живыми струнными.",
     cover: "cover.jpg",
     tracks: [
-      { id: 1, name: "Sous les Platanes de Paris", desc: "в стиле Joe Dassin" },
-      { id: 2, name: "Pluie d'Automne sur la Seine", desc: "в стиле Patricia Kaas" },
-      { id: 3, name: "Feu dans la Nuit", desc: "в стиле Johnny Hallyday" },
-      { id: 4, name: "L'Ombre de la Lune", desc: "в стиле Mylène Farmer" },
-      { id: 5, name: "Un Train pour Marseille", desc: "в стиле Jean-Jacques Goldman" },
-      { id: 6, name: "Les Yeux de Velours", desc: "в стиле Charles Aznavour / Michel Sardou" },
-      { id: 7, name: "Minuit à Montmartre", desc: "в стиле Serge Gainsbourg / Francis Cabrel" }
+      { id: 1, fr: "Sous les Platanes de Paris",      ru: "Под платанами Парижа",       descFr: "в стиле Joe Dassin",                       descRu: "В духе Джо Дассена" },
+      { id: 2, fr: "Pluie d'Automne sur la Seine",    ru: "Осенний дождь над Сеной",    descFr: "в стиле Patricia Kaas",                    descRu: "В духе Патрисии Каас" },
+      { id: 3, fr: "Feu dans la Nuit",                ru: "Огонь в ночи",               descFr: "в стиле Johnny Hallyday",                  descRu: "В духе Джонни Холлидея" },
+      { id: 4, fr: "L'Ombre de la Lune",              ru: "В тени Луны",                descFr: "в стиле Mylène Farmer",                    descRu: "В духе Милен Фармер" },
+      { id: 5, fr: "Un Train pour Marseille",         ru: "Поезд на Марсель",           descFr: "в стиле Jean-Jacques Goldman",             descRu: "В духе Жан-Жака Гольдмана" },
+      { id: 6, fr: "Les Yeux de Velours",             ru: "Бархатные глаза",            descFr: "в стиле Charles Aznavour / Michel Sardou", descRu: "В духе Шарля Азнавура / Мишеля Сарду" },
+      { id: 7, fr: "Minuit à Montmartre",             ru: "Полночь на Монмартре",       descFr: "в стиле Serge Gainsbourg / Francis Cabrel", descRu: "В духе Сержа Генсбура / Фрэнсиса Кабреля" }
     ]
   };
 
+  let lang = 'fr';
   let currentTrack = -1;
 
-  const carousel    = document.getElementById('carousel');
-  const audio       = document.getElementById('audio');
-  const playerCover = document.getElementById('playerCover');
-  const playerTitle = document.getElementById('playerTitle');
-  const playerArtist= document.getElementById('playerArtist');
+  const carousel      = document.getElementById('carousel');
+  const audio         = document.getElementById('audio');
+  const playerCover   = document.getElementById('playerCover');
+  const playerTitle   = document.getElementById('playerTitle');
+  const playerArtist  = document.getElementById('playerArtist');
+  const albumTitle    = document.getElementById('albumTitle');
+  const albumSub      = document.getElementById('albumSub');
+  const albumAnnounce = document.getElementById('albumAnnounce');
+  const btnFr         = document.getElementById('btnFr');
+  const btnRu         = document.getElementById('btnRu');
 
   const pad = (n) => String(n).padStart(2,'0');
-  
   const coverPath = (id) => `covers/${pad(id)}.jpg`;
-  const songPath  = (id) => `fr${pad(id)}.mp3`;
+  const songPath  = (id) => `${lang}${pad(id)}.mp3`;
+
+  const trackName = (t) => lang === 'ru' ? t.ru : t.fr;
+  const trackDesc = (t) => lang === 'ru' ? t.descRu : t.descFr;
 
   function renderCarousel(){
     carousel.innerHTML = '';
@@ -176,14 +204,32 @@
       el.className = 'track' + (i === currentTrack ? ' active' : '');
       el.dataset.index = i;
       el.innerHTML = `
-        <img class="track__cover" src="${coverPath(t.id)}" alt="${t.name}">
+        <img class="track__cover" src="${coverPath(t.id)}" alt="${trackName(t)}">
         <div class="track__num">TRACK #${t.id}</div>
-        <div class="track__name">${t.name}</div>
-        <div class="track__desc">${t.desc}</div>
+        <div class="track__name">${trackName(t)}</div>
+        <div class="track__desc">${trackDesc(t)}</div>
       `;
       el.addEventListener('click', () => play(i));
       carousel.appendChild(el);
     });
+  }
+
+  function updateAlbumHeader(){
+    albumTitle.textContent    = lang === 'ru' ? album.titleRu : album.titleFr;
+    albumSub.textContent      = lang === 'ru' ? album.subRu : album.subFr;
+    albumAnnounce.textContent = lang === 'ru' ? album.announceRu : album.announceFr;
+  }
+
+  // Центрируем активную карточку в карусели + поднимаем страницу
+  function centerActiveCard(idx){
+    const card = carousel.children[idx];
+    if (!card) return;
+
+    const targetLeft = card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2;
+    carousel.scrollTo({ left: targetLeft, behavior: 'smooth' });
+
+    const y = carousel.getBoundingClientRect().top + window.pageYOffset - 20;
+    window.scrollTo({ top: y, behavior: 'smooth' });
   }
 
   function play(i){
@@ -194,15 +240,57 @@
     const t = album.tracks[i];
 
     playerCover.src = coverPath(t.id);
-    playerTitle.textContent = t.name;
-    playerArtist.textContent = t.desc;
+    playerTitle.textContent = trackName(t);
+    playerArtist.textContent = trackDesc(t);
 
     [...carousel.querySelectorAll('.track')].forEach((el, idx) => el.classList.toggle('active', idx === i));
-    carousel.children[i]?.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+
+    centerActiveCard(i);
 
     audio.src = songPath(t.id);
     audio.play().catch(()=>{});
   }
+
+  function setLang(newLang){
+    if (lang === newLang) return;
+
+    const wasPlaying = !audio.paused;
+    const time = audio.currentTime;
+
+    lang = newLang;
+
+    btnFr.classList.toggle('active', lang === 'fr');
+    btnRu.classList.toggle('active', lang === 'ru');
+    document.documentElement.lang = lang;
+
+    updateAlbumHeader();
+    renderCarousel();
+
+    document.getElementById('prevBtn').textContent = lang === 'fr' ? '⏮ Préc' : '⏮ Пред';
+    document.getElementById('nextBtn').textContent = lang === 'fr' ? 'Suiv ⏭' : 'След ⏭';
+
+    if (currentTrack >= 0){
+      const t = album.tracks[currentTrack];
+      playerCover.src = coverPath(t.id);
+      playerTitle.textContent = trackName(t);
+      playerArtist.textContent = trackDesc(t);
+
+      audio.src = songPath(t.id);
+      audio.currentTime = time;
+
+      if (wasPlaying) {
+        audio.play().catch(()=>{});
+      }
+
+      centerActiveCard(currentTrack);
+    } else {
+      playerTitle.textContent  = lang === 'fr' ? 'Choisis une piste' : 'Выбери трек';
+      playerArtist.textContent = lang === 'fr' ? 'Les Rêves de Paris' : 'Парижские мечты';
+    }
+  }
+
+  btnFr.addEventListener('click', () => setLang('fr'));
+  btnRu.addEventListener('click', () => setLang('ru'));
 
   document.getElementById('prevBtn').onclick = () => play(currentTrack - 1);
   document.getElementById('nextBtn').onclick = () => play(currentTrack + 1);
