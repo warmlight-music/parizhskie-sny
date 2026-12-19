@@ -64,18 +64,18 @@
     color:#0a0e17; box-shadow:0 4px 14px var(--glow);
   }
 
-  /* Карусель */
+  /* Карусель — БЕЗ scroll-snap, чтобы JS мог центрировать карточку */
   .carousel {
     width:100%; max-width:960px; display:flex; gap:20px;
     overflow-x:auto; padding:10px 8px 20px;
-    scroll-snap-type:x mandatory;
+    scroll-behavior: smooth;
     scrollbar-width:thin; scrollbar-color:var(--accent) transparent;
   }
   .carousel::-webkit-scrollbar { height:6px; }
   .carousel::-webkit-scrollbar-thumb { background:var(--accent); border-radius:2px; }
 
   .track {
-    flex:0 0 auto; width:200px; scroll-snap-align:center;
+    flex:0 0 auto; width:200px;
     background:var(--card); border-radius:4px; padding:10px;
     cursor:pointer; transition:transform .2s, box-shadow .2s;
     border:1px solid rgba(255,255,255,.05); text-align:left;
@@ -234,18 +234,16 @@
     albumAnnounce.textContent = lang === 'ru' ? album.announceRu : album.announceFr;
   }
 
-  /* Центрирование активной карточки — работает на ПК и мобиле.
-     Использует scrollIntoView с inline:'center' и подъём страницы к карусели. */
+  /* Центрирование активной карточки в карусели.
+     Работает без scroll-snap, поэтому браузер не «отпрыгивает» обратно. */
   function centerActiveCard(idx){
     const card = carousel.children[idx];
     if (!card) return;
 
-    // Горизонтальное центрирование внутри карусели
     const cardCenter = card.offsetLeft + card.offsetWidth / 2;
     const carouselCenter = carousel.clientWidth / 2;
     carousel.scrollTo({ left: cardCenter - carouselCenter, behavior: 'smooth' });
 
-    // Вертикальный подъём страницы к карусели
     const y = carousel.getBoundingClientRect().top + window.pageYOffset - 20;
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
